@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Bus Paisa - Shaikh's Games</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b0b10" />
+  <meta name="theme-color" content="#0d1326" />
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
   <style>
     :root {
-      --bg: #0b0b10;
-      --card: #14141e;
-      --card2: #1c1c2b;
+      --bg: #0d1326;
+      --card: #161f38;
+      --card2: #1f2b4d;
       --gold: #ffbe0b;
-      --green: #38ef7d;
-      --cyan: #00bbf9;
+      --green: #4cd137;
+      --cyan: #00d2d3;
       --text: #ffffff;
-      --muted: #8e8ea0;
+      --muted: #9aa7c7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
-    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 65px; }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 66px; overflow-x: hidden; }
 
     /* FF-Style Studio Intro */
     #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle, #1a1226 0%, #050507 100%); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: opacity 0.45s; }
@@ -28,117 +31,97 @@
     .splash-sub { font-size: 10px; color: #ff9f1a; letter-spacing: 5px; margin-top: 8px; text-transform: uppercase; font-weight: 800; }
     @keyframes studioPop { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
 
-    /* Top Header (Block Paisa Gold Style) */
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #101017; border-bottom: 1px solid #242434; position: sticky; top: 0; z-index: 20; }
+    /* Top Header */
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; background: rgba(13, 19, 38, 0.96); border-bottom: 1px solid #263359; position: sticky; top: 0; z-index: 20; }
     .brand { font-weight: 900; font-size: 16px; color: var(--gold); letter-spacing: 0.5px; }
     .balances { display: flex; gap: 8px; }
-    .pill { background: #181824; border: 1.5px solid #303044; padding: 5px 11px; border-radius: 20px; font-weight: 800; font-size: 12px; }
+    .pill { background: var(--card2); border: 1.5px solid #35477a; padding: 4px 11px; border-radius: 20px; font-weight: 800; font-size: 12px; }
     .pill.wallet { border-color: var(--gold); color: var(--gold); }
     .pill.gems { border-color: var(--cyan); color: var(--cyan); }
 
     /* Screens */
-    .tab-screen { display: none; flex: 1; flex-direction: column; padding: 14px; }
+    .tab-screen { display: none; flex: 1; flex-direction: column; }
     .tab-screen.active { display: flex; }
 
-    /* 7-Day Streak */
-    .streak-box { background: var(--card); border: 1px solid #28283a; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
-    .streak-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .streak-title { font-size: 13px; font-weight: 800; color: var(--gold); }
-    .claim-ad-btn { background: var(--gold); color: #000; border: none; padding: 5px 10px; border-radius: 8px; font-weight: 900; font-size: 11px; cursor: pointer; }
+    /* HIGHWAY HOME SCREEN */
+    #homeTab { background: linear-gradient(180deg, #1b6ca8 0%, #48a9e6 42%, #2f3640 42%, #1e272e 100%); position: relative; overflow: hidden; padding: 12px 14px; justify-content: space-between; }
+    .streak-bar { background: rgba(13, 19, 38, 0.88); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 10px; z-index: 5; }
+    .streak-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .streak-title { font-size: 12px; font-weight: 800; color: var(--gold); }
+    .claim-ad-btn { background: var(--gold); color: #000; border: none; padding: 4px 10px; border-radius: 8px; font-weight: 900; font-size: 11px; cursor: pointer; }
     .days-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .day-cell { background: var(--card2); border-radius: 8px; padding: 6px 2px; text-align: center; font-size: 10px; border: 1px solid #2d2d42; }
-    .day-cell.done { border-color: var(--green); background: rgba(56,239,125,0.15); }
-    .day-cell b { display: block; color: var(--muted); margin-bottom: 2px; }
+    .day-cell { background: rgba(255,255,255,0.08); border-radius: 7px; padding: 5px 2px; text-align: center; font-size: 9px; border: 1px solid rgba(255,255,255,0.12); }
+    .day-cell.done { border-color: var(--green); background: rgba(76,209,55,0.25); }
+    .day-cell b { display: block; color: #ddd; }
 
-    /* Candy Crush Connected Path Map with Trees */
-    .map-container { background: radial-gradient(circle at center, #1d1536 0%, #0d0d14 100%); border: 1px solid #28283a; border-radius: 18px; padding: 20px 14px; margin-bottom: 14px; position: relative; overflow: hidden; }
-    .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .tree-decor { position: absolute; font-size: 22px; opacity: 0.55; pointer-events: none; z-index: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); }
-    .map-nodes-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
-    .map-node { width: 58px; height: 58px; border-radius: 16px; background: #1e1836; border: 2.5px solid #4c3a85; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; color: #8c7ec2; position: relative; box-shadow: 0 6px 14px rgba(0,0,0,0.6); }
-    .map-node.current { background: linear-gradient(135deg, #52e564, #1eb832); border-color: #ffffff; color: #000; transform: scale(1.12); box-shadow: 0 0 20px rgba(82,229,100,0.6); }
-    .map-node.bonus::before { content: attr(data-reward); position: absolute; top: -12px; background: #e63946; color: #fff; font-size: 9px; padding: 2px 7px; border-radius: 8px; white-space: nowrap; font-weight: 900; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
-    .node-left { align-self: flex-start; margin-left: 22%; }
-    .node-right { align-self: flex-end; margin-right: 22%; }
+    .city-scene { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 8px 0; }
+    .skyline { display: flex; align-items: flex-end; justify-content: center; gap: 6px; width: 100%; height: 105px; z-index: 2; }
+    .bldg { border-radius: 6px 6px 0 0; box-shadow: inset -6px 0 0 rgba(0,0,0,0.2); }
+    .b1 { width: 42px; height: 75px; background: #f39c12; }
+    .b2 { width: 50px; height: 95px; background: #8e44ad; }
+    .b3 { width: 38px; height: 105px; background: #e67e22; }
+    .b4 { width: 52px; height: 85px; background: #2980b9; }
+    .b5 { width: 40px; height: 70px; background: #16a085; }
 
-    .play-main-btn { background: linear-gradient(180deg, #52e564, #28b83a); color: #fff; text-shadow: 0 2px 2px rgba(0,0,0,0.3); border: none; width: 100%; padding: 15px; border-radius: 14px; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #187a24; }
-    .play-main-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #187a24; }
-        /* GAMEPLAY SCREEN */
-    #gameScreen { padding: 0; background: #ced6e0; color: #1e272e; }
-    .game-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #101017; color: #fff; }
-    .g-btn { background: #1e1e2b; color: #fff; border: 1px solid #323246; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .g-lvl { font-weight: 900; color: var(--gold); font-size: 16px; }
+    .highway-road { width: 86%; height: 170px; background: #353b48; border-left: 8px solid #dcdde1; border-right: 8px solid #dcdde1; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); overflow: hidden; }
+    .road-stripes { position: absolute; width: 8px; height: 200%; background: repeating-linear-gradient(to bottom, #ffffff 0px, #ffffff 22px, transparent 22px, transparent 44px); animation: roadMove 1.1s linear infinite; opacity: 0.85; }
+    @keyframes roadMove { 0% { transform: translateY(-44px); } 100% { transform: translateY(0px); } }
 
-    /* U-Turn Crowd Station */
-    .station-area { background: #dfe4ea; padding: 10px 0 8px; border-bottom: 3px solid #747d8c; }
-    .loop-track { width: 92%; margin: 0 auto; background: #a4b0be; border-radius: 0 0 70px 70px; padding: 10px 14px 14px; border: 4px solid #fff; box-shadow: inset 0 4px 8px rgba(0,0,0,0.25); }
-    .pax-crowd { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 44px; }
-    .pax-person { width: 17px; height: 17px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
-    .stops-bar { display: flex; justify-content: space-between; padding: 0 14px; margin-top: -12px; }
-    .stop-tag { background: #2f3542; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px; border: 1.5px solid #fff; }
+    .hero-bus { width: 74px; height: 122px; background: linear-gradient(180deg, #ff4757, #c23616); border-radius: 16px; position: relative; z-index: 3; box-shadow: 0 12px 18px rgba(0,0,0,0.55); border: 2px solid #ff6b81; animation: busBounce 0.6s ease-in-out infinite alternate; }
+    .hero-bus::before { content: ''; position: absolute; top: 14px; left: 10px; right: 10px; height: 22px; background: #1e272e; border-radius: 6px; border: 2px solid #747d8c; }
+    .hero-bus::after { content: ''; position: absolute; bottom: 14px; left: 12px; right: 12px; height: 16px; background: #1e272e; border-radius: 5px; }
+    @keyframes busBounce { 0% { transform: translateY(0px); } 100% { transform: translateY(-4px); } }
 
-    /* Parking Slots + VIP */
-    .parking-road { background: #57606f; padding: 10px 6px 12px; display: flex; justify-content: center; gap: 6px; border-bottom: 4px solid #fff; }
-    .slot-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-    .slot-box { width: 46px; height: 62px; border: 2px dashed rgba(255,255,255,0.6); border-radius: 8px; background: rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; }
-    .slot-box.vip { border: 2px solid var(--gold); background: rgba(255,190,11,0.18); color: var(--gold); font-weight: 900; font-size: 12px; text-align: center; cursor: pointer; }
-    .cap-pill { background: #2f3542; color: #fff; font-size: 10px; font-weight: 900; padding: 1px 7px; border-radius: 6px; }
+    .level-cta-btn { background: linear-gradient(180deg, #6ab04c, #44bd32); border: 3px solid #ffbe0b; color: #ffffff; text-shadow: 0 2px 3px rgba(0,0,0,0.5); width: 88%; margin: 0 auto; padding: 14px; border-radius: 18px; font-size: 22px; font-weight: 900; letter-spacing: 1px; cursor: pointer; box-shadow: 0 6px 0 #218c24, 0 10px 20px rgba(0,0,0,0.5); z-index: 5; }
+    .level-cta-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #218c24; }
+        /* CANVAS GAMEPLAY SCREEN */
+    #gameScreen { padding: 0; background: #cfd6e0; color: #1e272e; position: relative; }
+    .game-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #0d1326; color: #fff; z-index: 10; }
+    .g-btn { background: #1f2b4d; color: #fff; border: 1px solid #35477a; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .g-lvl { font-weight: 900; color: var(--gold); font-size: 16px; letter-spacing: 0.5px; }
 
-    /* 3D Traffic Grid */
-    .parking-lot { flex: 1; padding: 12px; display: flex; align-items: center; justify-content: center; }
-    .grid-wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; width: 100%; max-width: 350px; }
-    .cell { aspect-ratio: 1; background: rgba(255,255,255,0.4); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
-    .vehicle { width: 92%; height: 92%; border-radius: 9px; position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.1s; }
-    .vehicle:active { transform: scale(0.9); }
-    .vehicle::before { content: ''; position: absolute; inset: 3px; border: 2px solid rgba(255,255,255,0.45); border-radius: 6px; }
-    .arrow-badge { background: #fff; color: #1e272e; width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; z-index: 2; box-shadow: 0 2px 3px rgba(0,0,0,0.3); }
-    .vehicle.hint-glow { animation: pulse 0.7s infinite; border: 3px solid #fff; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-
-    .c-red { background: linear-gradient(180deg, #ff4757, #c23616); box-shadow: 0 4px 0 #831d08; }
-    .c-cyan { background: linear-gradient(180deg, #18dcff, #0097e6); box-shadow: 0 4px 0 #005c8a; }
-    .c-green { background: linear-gradient(180deg, #32ff7e, #20bf6b); box-shadow: 0 4px 0 #107a42; }
-    .c-yellow { background: linear-gradient(180deg, #fffa65, #f9ca24); box-shadow: 0 4px 0 #b38b00; }
-    .c-orange { background: linear-gradient(180deg, #ff9f1a, #fa8231); box-shadow: 0 4px 0 #a84b0c; }
-    .c-purple { background: linear-gradient(180deg, #cd84f1, #8854d0); box-shadow: 0 4px 0 #4b2880; }
-    .parked-bus { width: 38px; height: 54px; border-radius: 7px; }
+    .canvas-wrap { flex: 1; display: flex; align-items: center; justify-content: center; background: #d5dce6; position: relative; overflow: hidden; }
+    canvas#gameCanvas { width: 100%; height: 100%; max-height: 520px; display: block; touch-action: manipulation; }
 
     /* Gameplay Bottom Powerups */
-    .game-powerups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; background: #101017; }
-    .pwr-btn { background: #1a1a26; border: 1px solid #323246; color: #fff; padding: 8px 4px; border-radius: 10px; text-align: center; cursor: pointer; }
+    .game-powerups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; background: #0d1326; z-index: 10; }
+    .pwr-btn { background: #161f38; border: 1px solid #2e3f6e; color: #fff; padding: 8px 4px; border-radius: 10px; text-align: center; cursor: pointer; }
     .pwr-btn b { display: block; font-size: 12px; }
     .pwr-btn small { color: var(--gold); font-size: 10px; font-weight: 800; }
 
-    /* BLOCK PAISA ROYAL GOLD WALLET CARD & SHOP */
-    .gold-wallet-card { background: linear-gradient(135deg, #1b1b24, #0f0f14); border: 1.5px solid var(--gold); border-radius: 16px; padding: 18px; margin-bottom: 14px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
-    .wallet-badge { position: absolute; right: 16px; top: 16px; background: rgba(255,190,11,0.12); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 20px; font-weight: 800; color: var(--gold); font-size: 11px; }
-    .wallet-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
-    .wallet-amt { font-size: 30px; font-weight: 900; color: var(--gold); margin: 4px 0; }
-    .player-tag { font-size: 11px; color: #a0a0b5; margin-top: 6px; }
-
-    .box-card { background: var(--card); border: 1px solid #28283a; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    /* SHOP & WALLET PAGES */
+    .page-pad { padding: 14px; flex: 1; overflow-y: auto; }
+    .awning { height: 18px; background: repeating-linear-gradient(90deg, #ff4757 0px, #ff4757 24px, #ffffff 24px, #ffffff 48px); border-radius: 12px 12px 0 0; margin-bottom: -4px; }
+    .box-card { background: var(--card); border: 1px solid #28365e; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .box-title { font-size: 15px; font-weight: 900; color: var(--gold); margin-bottom: 4px; }
     .box-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
     .action-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: 900; font-size: 14px; cursor: pointer; background: var(--green); color: #000; }
     .action-btn.gold { background: var(--gold); color: #000; }
-    .inp { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #323246; background: #0d0d14; color: #fff; margin-bottom: 8px; font-size: 13px; }
+    .inp { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #2e3f6e; background: #0b1021; color: #fff; margin-bottom: 8px; font-size: 13px; }
 
-    /* MODALS (Account Login + Level Win) */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    /* Royal Gold Wallet Card */
+    .gold-wallet-card { background: linear-gradient(135deg, #1b2238, #0e1322); border: 1.5px solid var(--gold); border-radius: 16px; padding: 18px; margin-bottom: 12px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .wallet-badge { position: absolute; right: 16px; top: 16px; background: rgba(255,190,11,0.12); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 20px; font-weight: 800; color: var(--gold); font-size: 11px; }
+    .wallet-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .wallet-amt { font-size: 30px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+    .player-tag { font-size: 11px; color: #b0bddb; margin-top: 6px; }
+
+    /* MODALS */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
     .modal-bg.show { display: flex; }
-    .modal-card { background: #151520; border: 1.5px solid var(--gold); border-radius: 18px; padding: 22px 18px; width: 100%; max-width: 340px; text-align: center; }
+    .modal-card { background: #141c33; border: 1.5px solid var(--gold); border-radius: 18px; padding: 22px 18px; width: 100%; max-width: 340px; text-align: center; }
     .modal-title { font-size: 20px; font-weight: 900; color: var(--gold); margin: 6px 0; }
-    .modal-sub { font-size: 13px; color: #ccc; margin-bottom: 16px; line-height: 1.5; }
+    .modal-sub { font-size: 13px; color: #d0d8eb; margin-bottom: 16px; line-height: 1.5; }
     .menu-link { background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 700; margin-top: 14px; cursor: pointer; text-decoration: underline; }
 
     /* BOTTOM NAVIGATION */
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #101017; border-top: 1px solid #242434; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0; z-index: 30; }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #0d1326; border-top: 1px solid #263359; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0; z-index: 30; }
     .nav-item { text-align: center; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
     .nav-item.active { color: var(--gold); }
     .nav-item span { display: block; font-size: 18px; margin-bottom: 2px; }
   </style>
 </head>
-  <body>
+<body>
 
   <!-- FF-STYLE STUDIO INTRO -->
   <div id="splashScreen">
@@ -147,14 +130,14 @@
     <div class="splash-sub">Presents Bus Paisa</div>
   </div>
 
-  <!-- STARTING ACCOUNT LOGIN MODAL (Runs once at start) -->
+  <!-- GOOGLE SIGN-IN MODAL -->
   <div class="modal-bg" id="loginModal">
     <div class="modal-card">
-      <div class="modal-title">PLAYER ACCOUNT</div>
-      <div class="modal-sub">Enter your details once to save progress and receive payouts.</div>
-      <input type="text" class="inp" id="regName" placeholder="Full Name" />
-      <input type="email" class="inp" id="regEmail" placeholder="Email Address" />
-      <button class="action-btn gold" onclick="saveAccount()">Start Playing →</button>
+      <div class="modal-title">WELCOME PLAYER</div>
+      <div class="modal-sub">Sign in with your Google Account to save progress, Gems, and withdraw earnings.</div>
+      <button onclick="loginWithGoogle()" style="width:100%; padding:13px; border:none; border-radius:10px; background:#ffffff; color:#111; font-weight:900; font-size:15px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; box-shadow:0 4px 12px rgba(0,0,0,0.4);">
+        <span style="font-size:18px; font-weight:900; color:#4285F4;">G</span> Continue with Google
+      </button>
     </div>
   </div>
 
@@ -169,22 +152,25 @@
 
   <!-- TAB 1: SHOP -->
   <div id="shopTab" class="tab-screen">
-    <div class="box-card">
-      <div class="box-title">🚫 Remove Forced Ads</div>
-      <div class="box-desc">Removes forced level-complete ads permanently. Rewarded ads remain active.<br><b>Price: ₹10.00 (Deducted from Wallet)</b></div>
-      <button class="action-btn gold" id="noAdsBtn" onclick="buyNoAds()">Buy for ₹10.00 Wallet</button>
-    </div>
+    <div class="page-pad">
+      <div class="awning"></div>
+      <div class="box-card" style="border-radius: 0 0 16px 16px;">
+        <div class="box-title">🚫 Remove Forced Ads</div>
+        <div class="box-desc">Removes forced level-complete ads permanently. Rewarded ads remain active.<br><b>Price: ₹10.00 (Deducted from Wallet)</b></div>
+        <button class="action-btn gold" id="noAdsBtn" onclick="buyNoAds()">Buy for ₹10.00 Wallet</button>
+      </div>
 
-    <div class="box-card">
-      <div class="box-title">💎 Free Gems Pack</div>
-      <div class="box-desc">Watch 1 short video ad and get +25 Gems instantly!</div>
-      <button class="action-btn" onclick="watchAdFreeGems()">🎬 Watch 1 Ad (+25 💎)</button>
+      <div class="box-card">
+        <div class="box-title">💎 Free Gems Pack</div>
+        <div class="box-desc">Watch 1 short video ad and receive +25 Gems instantly!</div>
+        <button class="action-btn" onclick="watchAdFreeGems()">🎬 Watch 1 Ad (+25 💎)</button>
+      </div>
     </div>
   </div>
 
-  <!-- TAB 2: MAP (HOME SCREEN WITH PATH & TREES) -->
-  <div id="mapTab" class="tab-screen active">
-    <div class="streak-box">
+  <!-- TAB 2: HIGHWAY HOME SCREEN -->
+  <div id="homeTab" class="tab-screen active">
+    <div class="streak-bar">
       <div class="streak-top">
         <div class="streak-title">🔥 7-Day Streak (<span id="streakDay">1</span>/7)</div>
         <button class="claim-ad-btn" onclick="claimStreakAd()">+300 💎 (1 Ad)</button>
@@ -192,81 +178,79 @@
       <div class="days-row" id="daysRow"></div>
     </div>
 
-    <div class="map-container">
-      <!-- Scenery Trees -->
-      <div class="tree-decor" style="top:14px; left:14px;">🌲</div>
-      <div class="tree-decor" style="top:45px; right:18px;">🌳</div>
-      <div class="tree-decor" style="top:135px; left:16px;">🌳</div>
-      <div class="tree-decor" style="bottom:65px; right:16px;">🌲</div>
-      <div class="tree-decor" style="bottom:18px; left:22px;">🌲</div>
-
-      <!-- Glowing Connecting Path -->
-      <svg class="map-svg" viewBox="0 0 300 360" preserveAspectRatio="none">
-        <path d="M 85 320 C 85 260, 215 260, 215 220 C 215 170, 85 170, 85 130 C 85 80, 215 80, 215 40" fill="none" stroke="#3b2870" stroke-width="14" stroke-linecap="round" />
-        <path d="M 85 320 C 85 260, 215 260, 215 220 C 215 170, 85 170, 85 130 C 85 80, 215 80, 215 40" fill="none" stroke="#6946c6" stroke-width="6" stroke-linecap="round" />
-      </svg>
-
-      <div class="map-nodes-wrap" id="levelMapNodes"></div>
+    <div class="city-scene">
+      <div class="skyline">
+        <div class="bldg b1"></div>
+        <div class="bldg b2"></div>
+        <div class="bldg b3"></div>
+        <div class="bldg b4"></div>
+        <div class="bldg b5"></div>
+      </div>
+      <div class="highway-road">
+        <div class="road-stripes"></div>
+        <div class="hero-bus"><div class="bus-roof"></div></div>
+      </div>
     </div>
 
-    <button class="play-main-btn" onclick="startCurrentLevel()">▶ PLAY LEVEL <span id="btnLvlText">1</span></button>
+    <button class="level-cta-btn" onclick="startCurrentLevel()">LEVEL <span id="btnLvlText">1</span></button>
   </div>
 
-  <!-- TAB 3: WALLET (BLOCK PAISA ROYAL GOLD CARD + CONVERTER + CASHOUT + HISTORY) -->
+  <!-- TAB 3: WALLET -->
   <div id="walletTab" class="tab-screen">
-    <div class="gold-wallet-card">
-      <div class="wallet-badge">💳 WALLET</div>
-      <div class="wallet-label">Available Cash Balance</div>
-      <div class="wallet-amt">₹<span id="purseBal">0.00</span></div>
-      <div style="font-size:12px; color:#ccc;">Gems: 💎 <span id="purseGems">0</span></div>
-      <div class="player-tag" id="playerInfoTag">Player: Guest</div>
-    </div>
+    <div class="page-pad">
+      <div class="gold-wallet-card">
+        <div class="wallet-badge">💳 WALLET</div>
+        <div class="wallet-label">Available Cash Balance</div>
+        <div class="wallet-amt">₹<span id="purseBal">0.00</span></div>
+        <div style="font-size:12px; color:#ccc;">Gems: 💎 <span id="purseGems">0</span></div>
+        <div class="player-tag" id="playerInfoTag">Player: Guest</div>
+      </div>
 
-    <div class="box-card">
-      <div class="box-title">🔄 Convert Gems to Cash</div>
-      <div class="box-desc">Exchange Rate: <b>1,000 💎 = ₹10.00 INR</b><br>Watch 1 Ad to convert your Gems into Wallet Cash.</div>
-      <button class="action-btn" onclick="convertGemsWithAd()">🎬 Watch Ad & Convert (1K 💎 → ₹10)</button>
-    </div>
+      <!-- Referral Card -->
+      <div class="box-card">
+        <div class="box-title">🤝 Refer & Unlock Cashout (<span id="refCount">0</span>/2)</div>
+        <div class="box-desc">Invite <b>2 Friends</b> to unlock withdrawals and earn <b>+250 💎</b> per friend!</div>
+        <input type="text" class="inp" id="refLinkBox" readonly value="https://vercel.app" />
+        <button class="action-btn" onclick="shareReferral()">📤 Copy & Share Invite Link</button>
+      </div>
 
-    <div class="box-card">
-      <div class="box-title">💸 Withdraw Cash (Min ₹10.00)</div>
-      <div class="box-desc">Select payout method (Redeem Codes are delivered directly in Transaction History below):</div>
-      <select class="inp" id="payMethod">
-        <option value="UPI Transfer">UPI Transfer (PhonePe / GPay / Paytm)</option>
-        <option value="Google Play Redeem Code">Google Play Redeem Code</option>
-      </select>
-      <input type="text" class="inp" id="payDetails" placeholder="Enter UPI ID (e.g. name@ybl) OR Email for Redeem Code" />
-      <button class="action-btn gold" onclick="submitWithdrawal()">Submit Withdrawal Request</button>
-    </div>
+      <!-- Gems Converter -->
+      <div class="box-card">
+        <div class="box-title">🔄 Convert Gems to Cash</div>
+        <div class="box-desc">Exchange Rate: <b>1,000 💎 = ₹10.00 INR</b><br>Watch 1 Ad to convert your Gems into Wallet Cash.</div>
+        <button class="action-btn" onclick="convertGemsWithAd()">🎬 Watch Ad & Convert (1K 💎 → ₹10)</button>
+      </div>
 
-    <div class="box-card">
-      <div class="box-title">📜 Transaction History</div>
-      <div id="txHistoryList" style="font-size:12px; color:#8e8ea0;">No withdrawals yet.</div>
+      <!-- Withdraw Form -->
+      <div class="box-card">
+        <div class="box-title">💸 Withdraw Cash (Min ₹10.00)</div>
+        <div class="box-desc">Redeem Codes are delivered directly in Transaction History below:</div>
+        <select class="inp" id="payMethod">
+          <option value="UPI Transfer">UPI Transfer (PhonePe / GPay / Paytm)</option>
+          <option value="Google Play Redeem Code">Google Play Redeem Code</option>
+        </select>
+        <input type="text" class="inp" id="payDetails" placeholder="Enter UPI ID (e.g. name@ybl) OR Email for Redeem Code" />
+        <button class="action-btn gold" onclick="submitWithdrawal()">Submit Withdrawal Request</button>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="box-card">
+        <div class="box-title">📜 Transaction History</div>
+        <div id="txHistoryList" style="font-size:12px; color:#9aa7c7;">No withdrawals yet.</div>
+      </div>
     </div>
   </div>
 
-  <!-- SCREEN 4: GAMEPLAY -->
+  <!-- SCREEN 4: CANVAS 3D GAMEPLAY -->
   <div id="gameScreen" class="tab-screen">
     <div class="game-top">
-      <button class="g-btn" onclick="exitToMap()">← Map</button>
+      <button class="g-btn" onclick="exitToHome()">← Home</button>
       <div class="g-lvl">LEVEL <span id="gameLvlText">1</span></div>
       <button class="g-btn" onclick="initLevel()">↻ Retry</button>
     </div>
 
-    <div class="station-area">
-      <div class="loop-track">
-        <div class="pax-crowd" id="paxQueue"></div>
-      </div>
-      <div class="stops-bar">
-        <div class="stop-tag">🚏 BUS STOP</div>
-        <div class="stop-tag">WAITING: <span id="paxCount">0</span></div>
-      </div>
-    </div>
-
-    <div class="parking-road" id="slotsRow"></div>
-
-    <div class="parking-lot">
-      <div class="grid-wrap" id="busGrid"></div>
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="360" height="500"></canvas>
     </div>
 
     <div class="game-powerups">
@@ -298,53 +282,75 @@
 
   <!-- BOTTOM NAVIGATION -->
   <div class="bottom-nav" id="bottomNav">
-    <div class="nav-item" id="nav-shop" onclick="switchTab('shop')"><span>🛍️</span>Shop</div>
-    <div class="nav-item active" id="nav-map" onclick="switchTab('map')"><span>📍</span>Map</div>
+    <div class="nav-item" id="nav-shop" onclick="switchTab('shop')"><span>🛒</span>Shop</div>
+    <div class="nav-item active" id="nav-home" onclick="switchTab('home')"><span>🚌</span>Home</div>
     <div class="nav-item" id="nav-wallet" onclick="switchTab('wallet')"><span>💳</span>Wallet</div>
   </div>
-      <script>
-    // 1. PWA Service Worker
+    <script>
+    // 1. PWA Service Worker (NetMirror / FF App Install Feel)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    // 2. Saved Game State
+    // 2. Firebase Setup (BusPaisa Config)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCojgwGY9RfdjMTPucEK5Y_nvgQrYLkgBw",
+      authDomain: "://firebaseapp.com",
+      projectId: "buspaisa-7aae1",
+      storageBucket: "buspaisa-7aae1.firebasestorage.app",
+      messagingSenderId: "1009152002646",
+      appId: "1:1009152002646:web:d3fbf4ec0230d259bf09f7",
+      measurementId: "G-943Q45HJZM"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // 3. Game State & Referral Detection
+    const urlParams = new URLSearchParams(window.location.search);
+    const referredBy = urlParams.get('ref') || "";
+
     let state = JSON.parse(localStorage.getItem('busPaisaState')) || {
+      uid: "",
       playerName: "",
       playerEmail: "",
       gems: 0,
       wallet: 0.00,
       level: 1,
       streak: 1,
+      referrals: 0,
       noAds: false,
       welcomeClaimed: false,
       transactions: []
     };
     if (!state.transactions) state.transactions = [];
 
-    // 3. FF-Style Intro -> Starting Account Login Check
+    // 4. FF-Style Intro -> Google Login Check
     setTimeout(() => {
       const sp = document.getElementById('splashScreen');
       sp.style.opacity = '0';
       setTimeout(() => {
         sp.style.display = 'none';
-        if (!state.playerName || !state.playerEmail) {
+        if (!state.playerEmail) {
           document.getElementById('loginModal').classList.add('show');
         }
       }, 450);
     }, 1800);
 
-    function saveAccount() {
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
-      if (!name || !email || !email.includes('@')) {
-        alert("❌ Please enter a valid Name and Email Address!");
-        return;
-      }
-      state.playerName = name;
-      state.playerEmail = email;
-      saveState();
-      document.getElementById('loginModal').classList.remove('show');
+    function loginWithGoogle() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider)
+        .then((result) => {
+          const user = result.user;
+          state.uid = user.uid;
+          state.playerName = user.displayName || "Player";
+          state.playerEmail = user.email;
+          saveState();
+          document.getElementById('loginModal').classList.remove('show');
+        })
+        .catch((error) => {
+          alert("❌ Google Login Failed: " + error.message);
+        });
     }
 
     function saveState() {
@@ -360,6 +366,10 @@
       document.getElementById('btnLvlText').innerText = state.level;
       document.getElementById('gameLvlText').innerText = state.level;
       document.getElementById('streakDay').innerText = state.streak;
+      document.getElementById('refCount').innerText = state.referrals;
+
+      let refCode = state.uid ? state.uid.slice(0, 8) : "PLAYER";
+      document.getElementById('refLinkBox').value = `https://vercel.app{refCode}`;
 
       if (state.playerName) {
         document.getElementById('playerInfoTag').innerText = `Player: ${state.playerName} (${state.playerEmail})`;
@@ -371,21 +381,18 @@
         btn.disabled = true;
       }
       renderStreak();
-      renderLevelMap();
       renderTransactions();
     }
 
-    // 4. Tab Navigation (Shop | Map | Wallet)
+    // 5. Tab Navigation
     function switchTab(tab) {
       document.querySelectorAll('.tab-screen').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       document.getElementById('bottomNav').style.display = 'grid';
-
       document.getElementById(tab + 'Tab').classList.add('active');
       document.getElementById('nav-' + tab).classList.add('active');
     }
 
-    // 5. Render 7-Day Streak & Connected Level Map
     function renderStreak() {
       const row = document.getElementById('daysRow');
       let html = '';
@@ -397,23 +404,7 @@
       row.innerHTML = html;
     }
 
-    function renderLevelMap() {
-      const box = document.getElementById('levelMapNodes');
-      let html = '';
-      for (let i = state.level + 4; i >= state.level; i--) {
-        let align = i % 2 === 0 ? 'node-right' : 'node-left';
-        let isCurr = i === state.level ? 'current' : '';
-        let bonusTag = '';
-        if (i === 5 && !state.welcomeClaimed) bonusTag = `bonus" data-reward="₹5 + 300💎`;
-        else if (i % 50 === 0) bonusTag = `bonus" data-reward="500 💎`;
-        else if (i % 5 === 0) bonusTag = `bonus" data-reward="300 💎`;
-
-        html += `<div class="map-node ${align} ${isCurr} ${bonusTag}">${i}</div>`;
-      }
-      box.innerHTML = html;
-    }
-
-    // 6. Ad Trigger Helper (Add Monetag / Adsterra / AdSense tag here)
+    // 6. Ad Triggers & Economy
     function showAd(type, callback) {
       if (type === 'forced' && state.noAds) {
         if (callback) callback();
@@ -437,7 +428,7 @@
       showAd('rewarded', () => {
         state.gems += 25;
         saveState();
-        alert("🎉 +25 💎 Gems added to your balance!");
+        alert("🎉 +25 💎 Gems added!");
       });
     }
 
@@ -449,7 +440,13 @@
       state.wallet -= 10;
       state.noAds = true;
       saveState();
-      alert("✅ Forced Ads have been removed!");
+      alert("✅ Forced Ads removed!");
+    }
+
+    function shareReferral() {
+      const link = document.getElementById('refLinkBox').value;
+      navigator.clipboard?.writeText(link);
+      alert("📋 Invite link copied! Share it with 2 friends to unlock cashout:\n" + link);
     }
 
     function convertGemsWithAd() {
@@ -465,7 +462,7 @@
       });
     }
 
-    // 7. Withdrawal Request + Transaction History + Admin Email Alert
+    // 7. Withdrawal + Transaction History + Admin Email Alert
     function renderTransactions() {
       const box = document.getElementById('txHistoryList');
       if (!box) return;
@@ -474,14 +471,14 @@
         return;
       }
       box.innerHTML = state.transactions.map(tx => `
-        <div style="background:#0d0d14; border:1px solid #2c2c3d; border-radius:10px; padding:10px; margin-bottom:8px;">
+        <div style="background:#0b1021; border:1px solid #28365e; border-radius:10px; padding:10px; margin-bottom:8px;">
           <div style="display:flex; justify-content:space-between; font-weight:800; color:#fff; margin-bottom:4px;">
             <span>${tx.method} • ₹${tx.amount}</span>
-            <span style="color:${tx.status === 'Done' ? '#38ef7d' : '#ffbe0b'};">${tx.status === 'Done' ? '✅ Done' : '⏳ Pending'}</span>
+            <span style="color:${tx.status === 'Done' ? '#4cd137' : '#ffbe0b'};">${tx.status === 'Done' ? '✅ Done' : '⏳ Pending'}</span>
           </div>
-          <div style="font-size:11px; color:#8e8ea0;">Details: ${tx.details}</div>
-          ${tx.redeemCode ? `<div style="margin-top:6px; background:#14291d; border:1px dashed #38ef7d; color:#38ef7d; padding:6px; border-radius:6px; font-weight:900; text-align:center;">Code: ${tx.redeemCode}</div>` : ''}
-          <div style="font-size:10px; color:#5e5e70; margin-top:4px;">${tx.date}</div>
+          <div style="font-size:11px; color:#9aa7c7;">Details: ${tx.details}</div>
+          ${tx.redeemCode ? `<div style="margin-top:6px; background:#142e1b; border:1px dashed #4cd137; color:#4cd137; padding:6px; border-radius:6px; font-weight:900; text-align:center;">Code: ${tx.redeemCode}</div>` : ''}
+          <div style="font-size:10px; color:#647399; margin-top:4px;">${tx.date}</div>
         </div>
       `).join('');
     }
@@ -490,6 +487,10 @@
       const method = document.getElementById('payMethod').value;
       const details = document.getElementById('payDetails').value.trim();
 
+      if (state.referrals < 2) {
+        alert("🔒 Invite at least 2 friends first to unlock withdrawals! (" + state.referrals + "/2)");
+        return;
+      }
       if (state.wallet < 10) {
         alert("❌ Minimum withdrawal amount is ₹10.00!");
         return;
@@ -514,7 +515,7 @@
       state.transactions.unshift(newTx);
       saveState();
 
-      // Replace with your Gmail ID to receive instant withdrawal alerts:
+      // Replace with your Gmail ID:
       const ADMIN_EMAIL = "APNI_GMAIL_YAHAN_DALO@gmail.com";
       fetch(`https://formsubmit.co{ADMIN_EMAIL}`, {
         method: "POST",
@@ -527,18 +528,28 @@
           Amount: `₹${amt}`,
           Method: method,
           Payout_Details: details,
-          Current_Level: state.level
+          Level: state.level
         })
       });
 
-      alert("✅ Withdrawal of ₹" + amt + " submitted! Check status in Transaction History below.");
+      alert("✅ Withdrawal of ₹" + amt + " submitted! Check status in Transaction History.");
       document.getElementById('payDetails').value = '';
     }
 
-    // 8. ENDLESS GAMEPLAY LOGIC (Gradual Difficulty)
-    const ALL_COLORS = ['red', 'cyan', 'green', 'yellow', 'orange', 'purple'];
-    const ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
-    let grid = [], parkedBuses = [], passengerQueue = [], vipUnlocked = false;
+    // 8. REAL 3D-STYLED CANVAS BUS MANIA ENGINE
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const PALETTE = {
+      red: { main: '#ff4757', dark: '#b32432', light: '#ff7f8a' },
+      cyan: { main: '#00a8ff', dark: '#006299', light: '#66ccff' },
+      green: { main: '#4cd137', dark: '#29801b', light: '#8ce87d' },
+      yellow: { main: '#fbc531', dark: '#b38300', light: '#ffe082' },
+      purple: { main: '#9c88ff', dark: '#5743bd', light: '#c7bdff' }
+    };
+    const COLOR_KEYS = Object.keys(PALETTE);
+    const DIRS = ['up', 'down', 'left', 'right'];
+
+    let buses = [], parked = [], queue = [], vipUnlocked = false, hintBusId = -1;
 
     function startCurrentLevel() {
       document.querySelectorAll('.tab-screen').forEach(s => s.classList.remove('active'));
@@ -547,83 +558,91 @@
       initLevel();
     }
 
-    function exitToMap() {
-      switchTab('map');
+    function exitToHome() {
+      switchTab('home');
     }
 
     function initLevel() {
-      parkedBuses = [];
-      passengerQueue = [];
+      buses = [];
+      parked = [];
+      queue = [];
       vipUnlocked = false;
-      grid = Array(25).fill(null);
-
-      let colorCount = state.level <= 3 ? 3 : (state.level <= 8 ? 4 : (state.level <= 15 ? 5 : 6));
-      let busCount = Math.min(8 + Math.floor(state.level / 2), 20);
-      let activeColors = ALL_COLORS.slice(0, colorCount);
-      const dirKeys = Object.keys(ARROWS);
-
-      let busList = [];
-      for (let i = 0; i < busCount; i++) {
-        let col = activeColors[i % activeColors.length];
-        let dir = dirKeys[Math.floor(Math.random() * 4)];
-        busList.push({ id: i, color: col, dir: dir, cap: 4 });
-        for (let p = 0; p < 4; p++) passengerQueue.push(col);
+      hintBusId = -1;
+              let col = activeCols[i % activeCols.length];
+        let dir = DIRS[Math.floor(Math.random() * 4)];
+        let cap = (i % 4 === 0 && state.level >= 2) ? 6 : 4;
+        buses.push({
+          id: i, r: spots[i].r, c: spots[i].c,
+          x: spots[i].x, y: spots[i].y,
+          color: col, dir: dir, cap: cap, maxCap: cap, moving: false
+        });
+        for (let p = 0; p < cap; p++) queue.push(col);
       }
-
-      passengerQueue.sort(() => Math.random() - 0.5);
-      let positions = [...Array(25).keys()].sort(() => Math.random() - 0.5);
-      busList.forEach((b, idx) => { grid[positions[idx]] = b; });
-
-      renderGame();
+      queue.sort(() => Math.random() - 0.5);
+      drawGame();
     }
 
-    function canBusExit(index, dir) {
-      let r = Math.floor(index / 5), c = index % 5;
-          if (dir === 'up') { for (let i = r - 1; i >= 0; i--) if (grid[i * 5 + c]) return false; }
-      if (dir === 'down') { for (let i = r + 1; i < 5; i++) if (grid[i * 5 + c]) return false; }
-      if (dir === 'left') { for (let i = c - 1; i >= 0; i--) if (grid[r * 5 + i]) return false; }
-      if (dir === 'right') { for (let i = c + 1; i < 5; i++) if (grid[r * 5 + i]) return false; }
+    function isPathClear(b) {
+      for (let other of buses) {
+        if (other.id === b.id || other.moving) continue;
+        if (b.dir === 'up' && other.c === b.c && other.r < b.r) return false;
+        if (b.dir === 'down' && other.c === b.c && other.r > b.r) return false;
+        if (b.dir === 'left' && other.r === b.r && other.c < b.c) return false;
+        if (b.dir === 'right' && other.r === b.r && other.c > b.c) return false;
+      }
       return true;
     }
 
-    function tapBus(index) {
-      let bus = grid[index];
-      if (!bus) return;
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const mx = (e.clientX - rect.left) * scaleX;
+      const my = (e.clientY - rect.top) * scaleY;
 
-      if (!canBusExit(index, bus.dir)) {
-        alert("🚧 Path is blocked! Clear the vehicle ahead first.");
+      if (!vipUnlocked && mx >= 16 && mx <= 64 && my >= 125 && my <= 185) {
+        usePowerup('vip');
         return;
       }
 
-      let maxAllowed = vipUnlocked ? 6 : 5;
-      if (parkedBuses.length >= maxAllowed) {
-        alert("🅿️ Parking full! Unlock VIP Slot or use Shuffle.");
-        return;
+      for (let b of buses) {
+        if (!b.moving && mx >= b.x - 24 && mx <= b.x + 24 && my >= b.y - 24 && my <= b.y + 24) {
+          if (!isPathClear(b)) {
+            alert("🚧 Path is blocked! Clear the vehicle ahead first.");
+            return;
+          }
+          let maxSlots = vipUnlocked ? 6 : 5;
+          if (parked.length >= maxSlots) {
+            alert("🅿️ Parking full! Unlock VIP Slot or use Shuffle.");
+            return;
+          }
+          b.moving = true;
+          buses = buses.filter(item => item.id !== b.id);
+          parked.push(b);
+          boardPassengers();
+          drawGame();
+          return;
+        }
       }
-
-      grid[index] = null;
-      parkedBuses.push(bus);
-      boardPassengers();
-      renderGame();
-    }
+    });
 
     function boardPassengers() {
-      let boarded = true;
-      while (boarded && passengerQueue.length > 0) {
-        boarded = false;
-        let frontColor = passengerQueue;
-        let matchBus = parkedBuses.find(b => b.color === frontColor && b.cap > 0);
-        if (matchBus) {
-          passengerQueue.shift();
-          matchBus.cap--;
-          boarded = true;
-          if (matchBus.cap === 0) {
-            parkedBuses = parkedBuses.filter(b => b.id !== matchBus.id);
+      let moved = true;
+      while (moved && queue.length > 0) {
+        moved = false;
+        let front = queue;
+        let match = parked.find(b => b.color === front && b.cap > 0);
+        if (match) {
+          queue.shift();
+          match.cap--;
+          moved = true;
+          if (match.cap === 0) {
+            parked = parked.filter(b => b.id !== match.id);
           }
         }
       }
 
-      if (passengerQueue.length === 0 && grid.every(c => c === null)) {
+      if (queue.length === 0 && buses.length === 0) {
         let lvl = state.level;
         let gemReward = 15;
         let extraMsg = "";
@@ -655,7 +674,7 @@
       document.getElementById('winModal').classList.remove('show');
       showAd('forced', () => {
         if (action === 'next') initLevel();
-        else exitToMap();
+        else exitToHome();
       });
     }
 
@@ -663,46 +682,145 @@
       showAd('rewarded', () => {
         if (type === 'vip') {
           vipUnlocked = true;
-          renderGame();
+          drawGame();
         } else if (type === 'shuffle') {
-          let buses = grid.filter(b => b !== null);
-          const dirKeys = Object.keys(ARROWS);
-          buses.forEach(b => b.dir = dirKeys[Math.floor(Math.random() * 4)]);
-          renderGame();
+          buses.forEach(b => b.dir = DIRS[Math.floor(Math.random() * 4)]);
+          drawGame();
         } else if (type === 'idea') {
-          let freeIdx = grid.findIndex((b, idx) => b && canBusExit(idx, b.dir));
-          if (freeIdx !== -1) renderGame(freeIdx);
-          else alert("💡 All vehicles are blocked! Use Shuffle.");
+          let free = buses.find(b => isPathClear(b));
+          if (free) { hintBusId = free.id; drawGame(); }
+          else alert("💡 All vehicles blocked! Use Shuffle.");
         }
       });
     }
 
-    function renderGame(hintIdx = -1) {
-      document.getElementById('paxCount').innerText = passengerQueue.length;
-      document.getElementById('paxQueue').innerHTML = passengerQueue.slice(0, 24).map(c => `<div class="pax-person c-${c}"></div>`).join('');
+    function draw3DVehicle(x, y, w, h, colorKey, dir, cap, isHint) {
+      const p = PALETTE[colorKey];
+      ctx.save();
+      ctx.translate(x, y);
 
-      const sDiv = document.getElementById('slotsRow');
-      let slotsHTML = '';
-      if (!vipUnlocked) {
-        slotsHTML += `<div class="slot-wrap"><div class="slot-box vip" onclick="usePowerup('vip')" style="letter-spacing:1px;font-size:13px;">VIP</div><div class="cap-pill">1 Ad</div></div>`;
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.beginPath();
+      ctx.roundRect(-w/2 + 2, -h/2 + 5, w, h, 9);
+      ctx.fill();
+
+      ctx.fillStyle = p.dark;
+      ctx.beginPath();
+      ctx.roundRect(-w/2, -h/2 + 4, w, h, 9);
+      ctx.fill();
+
+      ctx.fillStyle = p.main;
+      ctx.beginPath();
+      ctx.roundRect(-w/2, -h/2, w, h, 9);
+      ctx.fill();
+
+      if (isHint) {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.stroke();
       }
-      let openCount = vipUnlocked ? 6 : 5;
-      for (let i = 0; i < openCount; i++) {
-        if (parkedBuses[i]) {
-          let b = parkedBuses[i];
-          slotsHTML += `<div class="slot-wrap"><div class="slot-box"><div class="parked-bus c-${b.color}"></div></div><div class="cap-pill" style="background:#38ef7d;color:#000">${b.cap}</div></div>`;
+
+      ctx.fillStyle = p.light;
+      ctx.beginPath();
+      ctx.roundRect(-w/2 + 5, -h/2 + 5, w - 10, h - 12, 5);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(0, 0, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#1e272e';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const sym = { up: '↑', down: '↓', left: '←', right: '→' }[dir];
+      ctx.fillText(sym, 0, 1);
+
+      ctx.restore();
+    }
+
+    function drawGame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#a4b0be';
+      ctx.beginPath();
+      ctx.arc(180, 48, 72, 0, Math.PI, false);
+      ctx.lineWidth = 34;
+      ctx.strokeStyle = '#747d8c';
+      ctx.stroke();
+      ctx.lineWidth = 28;
+      ctx.strokeStyle = '#dfe4ea';
+      ctx.stroke();
+
+      let visibleQueue = queue.slice(0, 18);
+      visibleQueue.forEach((col, i) => {
+        let angle = Math.PI - (i * 0.17);
+        let px = 180 + Math.cos(angle) * 72;
+        let py = 48 + Math.sin(angle) * 72;
+        ctx.fillStyle = PALETTE[col].main;
+        ctx.beginPath();
+        ctx.arc(px, py, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = '#2f3542';
+      ctx.beginPath();
+      ctx.roundRect(130, 36, 100, 22, 11);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`WAITING: ${queue.length}`, 180, 50);
+
+      ctx.fillStyle = '#57606f';
+      ctx.fillRect(0, 116, 360, 82);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 116, 360, 3);
+      ctx.fillRect(0, 195, 360, 3);
+
+      for (let i = 0; i < 6; i++) {
+        let sx = 16 + i * 56;
+        let sy = 124;
+        if (i === 0 && !vipUnlocked) {
+          ctx.strokeStyle = '#ffbe0b';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx, sy, 46, 54);
+          ctx.fillStyle = '#ffbe0b';
+          ctx.font = 'bold 12px sans-serif';
+          ctx.fillText('VIP', sx + 23, sy + 26);
+          ctx.font = 'bold 9px sans-serif';
+          ctx.fillText('1 Ad', sx + 23, sy + 42);
         } else {
-          slotsHTML += `<div class="slot-wrap"><div class="slot-box"></div><div class="cap-pill">-</div></div>`;
+          ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+          ctx.setLineDash();
+          ctx.strokeRect(sx, sy, 46, 54);
+          ctx.setLineDash([]);
+
+          let pIdx = vipUnlocked ? i : i - 1;
+          if (parked[pIdx]) {
+            let pb = parked[pIdx];
+            draw3DVehicle(sx + 23, sy + 27, 36, 46, pb.color, 'up', pb.cap, false);
+            ctx.fillStyle = '#4cd137';
+            ctx.beginPath();
+            ctx.roundRect(sx + 10, sy + 56, 26, 14, 5);
+            ctx.fill();
+            ctx.fillStyle = '#000';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.fillText(pb.cap, sx + 23, sy + 66);
+          }
         }
       }
-      sDiv.innerHTML = slotsHTML;
 
-      const gDiv = document.getElementById('busGrid');
-      gDiv.innerHTML = grid.map((b, idx) => {
-        if (!b) return `<div class="cell"></div>`;
-        let glow = idx === hintIdx ? 'hint-glow' : '';
-        return `<div class="cell"><div class="vehicle c-${b.color} ${glow}" onclick="tapBus(${idx})"><div class="arrow-badge">${ARROWS[b.dir]}</div></div></div>`;
-      }).join('');
+      for (let b of buses) {
+        let isLong = b.maxCap > 4;
+        let w = (b.dir === 'left' || b.dir === 'right') && isLong ? 54 : 44;
+        let h = (b.dir === 'up' || b.dir === 'down') && isLong ? 54 : 44;
+        draw3DVehicle(b.x, b.y, w, h, b.color, b.dir, b.cap, b.id === hintBusId);
+      }
     }
 
     updateUI();
@@ -710,4 +828,5 @@
 </body>
 </html>
 
-    
+
+      
