@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paisa Play - Bus Paisa & Games Hub</title>
+  <style>
+    :root {
+      --bg: #0f0e17;
+      --card: #1a1829;
+      --gold: #ffbe0b;
+      --green: #06d6a0;
+      --purple: #7209b7;
+      --text: #fffffe;
+      --muted: #a7a9be;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; user-select: none; }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Top Header */
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--card); border-bottom: 1px solid #2b2842; }
+    .brand { font-weight: 800; font-size: 18px; color: var(--gold); letter-spacing: 0.5px; }
+    .wallet-pill { background: #26233b; border: 1px solid var(--gold); padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 14px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+
+    /* Screens */
+    .screen { display: none; flex: 1; padding: 16px; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* Hero Card (Bus Paisa) */
+    .hero-card { background: linear-gradient(135deg, #2b1954, #1a1829); border: 1px solid #5632a8; border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+    .badge { background: var(--gold); color: #000; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 12px; display: inline-block; margin-bottom: 8px; }
+    .hero-title { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+    .hero-sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .play-btn { background: var(--green); color: #000; border: none; width: 100%; padding: 14px; border-radius: 12px; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #049c74; }
+    .play-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #049c74; }
+
+    /* 3 Games Posters Section */
+    .section-title { font-size: 15px; font-weight: 700; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+    .posters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .poster-card { background: var(--card); border: 1px solid #2e2a4a; border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .poster-card:active { transform: scale(0.96); }
+    .poster-icon { font-size: 28px; margin-bottom: 6px; }
+    .poster-name { font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+    .poster-tag { font-size: 10px; color: var(--gold); background: rgba(255,190,11,0.12); padding: 2px 6px; border-radius: 6px; display: inline-block; }
+
+    /* Game Screen UI */
+    .game-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .back-btn { background: #26233b; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .level-badge { font-weight: 800; color: var(--gold); font-size: 16px; }
+
+    /* Passenger Queue */
+    .queue-box { background: var(--card); padding: 10px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #2e2a4a; }
+    .queue-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .passengers { display: flex; gap: 6px; overflow: hidden; height: 28px; align-items: center; }
+    .pax { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.3); }
+
+    /* Parking Slots */
+    .slots-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+    .slot { width: 52px; height: 64px; border: 2px dashed #433e66; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; position: relative; }
+    .slot.locked { background: rgba(255,190,11,0.08); border-color: var(--gold); color: var(--gold); cursor: pointer; }
+
+    /* Traffic Grid */
+    .grid-wrap { background: #151324; padding: 12px; border-radius: 14px; border: 1px solid #2e2a4a; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .cell { aspect-ratio: 1; background: #1e1b33; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .bus { width: 88%; height: 88%; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #fff; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,0.4); transition: 0.15s; }
+    .bus:active { transform: scale(0.92); }
+    .bus span { font-size: 10px; background: rgba(0,0,0,0.35); padding: 1px 5px; border-radius: 4px; margin-top: 2px; }
+
+    /* Colors */
+    .c-red { background: #ef476f; }
+    .c-blue { background: #118ab2; }
+    .c-green { background: #06d6a0; color: #000; }
+    .c-yellow { background: #ffbe0b; color: #000; }
+
+    /* Powerups (Ad Triggers) */
+    .powerups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+    .pwr-btn { background: var(--card); border: 1px solid #3c375e; color: #fff; padding: 10px 6px; border-radius: 10px; text-align: center; cursor: pointer; }
+    .pwr-btn b { display: block; font-size: 13px; margin-bottom: 2px; }
+    .pwr-btn small { color: var(--gold); font-size: 11px; font-weight: 700; }
+
+    /* Bottom Ad Banner Placeholder */
+    .ad-banner { background: #141221; border-top: 1px solid #2b2842; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="header">
+    <div class="brand">⚡ PAISA PLAY</div>
+    <div class="wallet-pill">Wallet • ₹<span id="walletBal">5.00</span></div>
+  </div>
+
+  <!-- SCREEN 1: HOME LOBBY (3 Games Posters + Bus Paisa) -->
+  <div id="homeScreen" class="screen active">
+    <div class="hero-card">
+      <div class="badge">🔥 NEW LAUNCH</div>
+      <div class="hero-title">🚌 BUS PAISA</div>
+      <div class="hero-sub">Traffic clear karo, passengers bharo aur jeeto real rewards!</div>
+      <button class="play-btn" onclick="startGame()">PLAY LEVEL <span id="lvlNum">1</span></button>
+    </div>
+
+    <div class="section-title">More Games & Earn</div>
+    <div class="posters-grid">
+      <div class="poster-card" onclick="openExternalGame('Tap To Paisa')">
+        <div class="poster-icon">🪙</div>
+        <div class="poster-name">Tap To Paisa</div>
+        <div class="poster-tag">Tap & Earn</div>
+      </div>
+      <div class="poster-card" onclick="openExternalGame('Block Paisa')">
+        <div class="poster-icon">🟨</div>
+        <div class="poster-name">Block Paisa</div>
+        <div class="poster-tag">1K Pts = ₹1</div>
+      </div>
+      <div class="poster-card" onclick="openExternalGame('Colour Paisa')">
+        <div class="poster-icon">🧪</div>
+        <div class="poster-name">Colour Paisa</div>
+        <div class="poster-tag">Solve & Win</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: BUS PAISA GAMEPLAY -->
+  <div id="gameScreen" class="screen">
+    <div class="game-top">
+      <button class="back-btn" onclick="goHome()">← Hub</button>
+      <div class="level-badge">Level <span id="gameLvl">1</span></div>
+      <button class="back-btn" onclick="initLevel()">↻</button>
+    </div>
+
+    <!-- Passengers Line -->
+    <div class="queue-box">
+      <div class="queue-label">WAITING PASSENGERS (<span id="paxCount">0</span>)</div>
+      <div class="passengers" id="paxQueue"></div>
+    </div>
+
+    <!-- Parking Slots -->
+    <div class="slots-row" id="slotsRow"></div>
+
+    <!-- Traffic Grid -->
+    <div class="grid-wrap" id="busGrid"></div>
+
+    <!-- Ad Powerups -->
+    <div class="powerups">
+      <button class="pwr-btn" onclick="watchAdPowerup('undo')">
+        <b>↩ Undo</b>
+        <small>🎬 1 Ad</small>
+      </button>
+      <button class="pwr-btn" onclick="watchAdPowerup('shuffle')">
+        <b>🔀 Shuffle</b>
+        <small>🎬 1 Ad</small>
+      </button>
+      <button class="pwr-btn" onclick="watchAdPowerup('slot')">
+        <b>🅿️ +1 Slot</b>
+        <small>🎬 2 Ads</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Banner Ad Area -->
+  <div class="ad-banner" id="adSlot">
+    [ Yahan Aapka Web Banner Ad (Adsterra / Monetag / AdSense) Chalega ]
+  </div>
+
+  <script>
+    let wallet = 5.00;
+    let level = 1;
+    let maxSlots = 4;
+    let unlockedExtraSlot = false;
+    let parkedBuses = [];
+    let passengerQueue = [];
+    let grid = []; // 4x4 grid
+
+    const COLORS = ['red', 'blue', 'green', 'yellow'];
+    const ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
+
+    function goHome() {
+      document.getElementById('gameScreen').classList.remove('active');
+      document.getElementById('homeScreen').classList.add('active');
+    }
+
+    function startGame() {
+      document.getElementById('homeScreen').classList.remove('active');
+      document.getElementById('gameScreen').classList.add('active');
+      initLevel();
+    }
+
+    function openExternalGame(name) {
+      alert(name + " open ho raha hai! (Yahan aap apne Telegram/Web game ka link dalenge)");
+    }
+
+    function initLevel() {
+      parkedBuses = [];
+      passengerQueue = [];
+      grid = Array(16).fill(null);
+
+      // Generate 8 buses (each capacity 3 = 24 passengers)
+      const dirKeys = Object.keys(ARROWS);
+      let busList = [];
+      for (let i = 0; i < 8; i++) {
+        let col = COLORS[i % 4];
+        let dir = dirKeys[Math.floor(Math.random() * 4)];
+        busList.push({ id: i, color: col, dir: dir, cap: 3 });
+        for (let p = 0; p < 3; p++) passengerQueue.push(col);
+      }
+
+      // Shuffle passengers & place buses randomly on 16 cells
+          passengerQueue.sort(() => Math.random() - 0.5);
+      let positions = [...Array(16).keys()].sort(() => Math.random() - 0.5);
+      busList.forEach((b, idx) => { grid[positions[idx]] = b; });
+
+      renderAll();
+    }
+
+    function canBusExit(index, dir) {
+      let r = Math.floor(index / 4);
+      let c = index % 4;
+      if (dir === 'up') { for (let i = r - 1; i >= 0; i--) if (grid[i * 4 + c]) return false; }
+      if (dir === 'down') { for (let i = r + 1; i < 4; i++) if (grid[i * 4 + c]) return false; }
+      if (dir === 'left') { for (let i = c - 1; i >= 0; i--) if (grid[r * 4 + i]) return false; }
+      if (dir === 'right') { for (let i = c + 1; i < 4; i++) if (grid[r * 4 + i]) return false; }
+      return true;
+    }
+
+    function tapBus(index) {
+      let bus = grid[index];
+      if (!bus) return;
+
+      if (!canBusExit(index, bus.dir)) {
+        alert("Rasta block hai! Pehle aage wali bus hatao.");
+        return;
+      }
+
+      let allowed = unlockedExtraSlot ? 5 : 4;
+      if (parkedBuses.length >= allowed) {
+        alert("Parking full! '+1 Slot' ke liye Ad dekhein.");
+        return;
+      }
+
+      // Move bus to parking
+      grid[index] = null;
+      parkedBuses.push(bus);
+      boardPassengers();
+      renderAll();
+    }
+
+    function boardPassengers() {
+      let boarded = true;
+      while (boarded && passengerQueue.length > 0) {
+        boarded = false;
+        let frontColor = passengerQueue[0];
+        let matchBus = parkedBuses.find(b => b.color === frontColor && b.cap > 0);
+        if (matchBus) {
+          passengerQueue.shift();
+          matchBus.cap--;
+          boarded = true;
+          if (matchBus.cap === 0) {
+            parkedBuses = parkedBuses.filter(b => b.id !== matchBus.id);
+          }
+        }
+      }
+
+      // Check Win
+      if (passengerQueue.length === 0 && grid.every(c => c === null)) {
+        wallet += 0.25;
+        level++;
+        document.getElementById('walletBal').innerText = wallet.toFixed(2);
+        document.getElementById('lvlNum').innerText = level;
+        document.getElementById('gameLvl').innerText = level;
+        setTimeout(() => {
+          alert("🎉 Level Complete! +₹0.25 Wallet mein add ho gaye!");
+          initLevel();
+        }, 200);
+      }
+    }
+
+    function watchAdPowerup(type) {
+      // Yahan aap apna Rewarded Ad function call karenge
+      alert("🎬 Ad chal raha hai... Ad khatam hone par " + type.toUpperCase() + " active hoga!");
+      if (type === 'slot') {
+        unlockedExtraSlot = true;
+        renderAll();
+      } else if (type === 'shuffle') {
+        let buses = grid.filter(b => b !== null);
+        const dirKeys = Object.keys(ARROWS);
+        buses.forEach(b => b.dir = dirKeys[Math.floor(Math.random() * 4)]);
+        renderAll();
+      }
+    }
+
+    function renderAll() {
+      // Render Queue
+      document.getElementById('paxCount').innerText = passengerQueue.length;
+      const qDiv = document.getElementById('paxQueue');
+      qDiv.innerHTML = passengerQueue.slice(0, 12).map(c => `<div class="pax c-${c}"></div>`).join('');
+
+      // Render Slots
+      const sDiv = document.getElementById('slotsRow');
+      let totalSlots = 5;
+      let slotsHTML = '';
+      for (let i = 0; i < totalSlots; i++) {
+        if (i === 4 && !unlockedExtraSlot) {
+          slotsHTML += `<div class="slot locked" onclick="watchAdPowerup('slot')">🔒<br>2 Ads</div>`;
+        } else if (parkedBuses[i]) {
+          let b = parkedBuses[i];
+          slotsHTML += `<div class="slot c-${b.color}">🚌<br>${b.cap} left</div>`;
+        } else {
+          slotsHTML += `<div class="slot">PARK</div>`;
+        }
+      }
+      sDiv.innerHTML = slotsHTML;
+
+      // Render Grid
+      const gDiv = document.getElementById('busGrid');
+      gDiv.innerHTML = grid.map((b, idx) => {
+        if (!b) return `<div class="cell"></div>`;
+        return `<div class="cell"><div class="bus c-${b.color}" onclick="tapBus(${idx})">${ARROWS[b.dir]}<span>${b.cap}</span></div></div>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
