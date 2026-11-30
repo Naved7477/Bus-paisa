@@ -1,0 +1,15 @@
+{
+  "name": "Bus Paisa - Paisa Play",
+  "short_name": "Bus Paisa",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0f0e17",
+  "theme_color": "#0f0e17",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
