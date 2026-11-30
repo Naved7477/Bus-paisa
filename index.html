@@ -5,34 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Bus Paisa - Shaikh's Games</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0e0b1a" />
+  <meta name="theme-color" content="#0b0b10" />
   <style>
     :root {
-      --bg: #0e0b1a;
-      --card: #1a152e;
-      --card2: #241d40;
+      --bg: #0b0b10;
+      --card: #14141e;
+      --card2: #1c1c2b;
       --gold: #ffbe0b;
-      --green: #06d6a0;
+      --green: #38ef7d;
       --cyan: #00bbf9;
       --text: #ffffff;
-      --muted: #9e97b8;
+      --muted: #8e8ea0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; user-select: none; }
     body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 65px; }
 
-    /* FF-Style Studio Splash Screen */
-    #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle, #1a1025 0%, #050408 100%); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: opacity 0.45s; }
-    .ff-emblem { width: 82px; height: 82px; border: 3px solid #ff9f1a; border-radius: 16px; transform: rotate(45deg); display: flex; align-items: center; justify-content: center; margin-bottom: 26px; box-shadow: 0 0 28px rgba(255, 159, 26, 0.55), inset 0 0 15px rgba(255, 71, 87, 0.4); background: linear-gradient(135deg, #2b1215, #0f0a14); animation: studioPop 0.7s ease-out; }
-    .ff-emblem span { transform: rotate(-45deg); font-size: 42px; font-weight: 900; color: #ffbe0b; letter-spacing: -2px; text-shadow: 0 2px 10px rgba(255, 190, 11, 0.7); }
-    .splash-logo { font-size: 26px; font-weight: 900; letter-spacing: 4px; color: #ffffff; text-transform: uppercase; text-shadow: 0 0 14px rgba(255, 159, 26, 0.6); animation: studioPop 0.8s ease-out; }
+    /* FF-Style Studio Intro */
+    #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle, #1a1226 0%, #050507 100%); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: opacity 0.45s; }
+    .ff-emblem { width: 82px; height: 82px; border: 3px solid #ff9f1a; border-radius: 16px; transform: rotate(45deg); display: flex; align-items: center; justify-content: center; margin-bottom: 26px; box-shadow: 0 0 28px rgba(255, 159, 26, 0.55); background: linear-gradient(135deg, #2b1215, #0f0a14); animation: studioPop 0.7s ease-out; }
+    .ff-emblem span { transform: rotate(-45deg); font-size: 40px; font-weight: 900; color: #ffbe0b; letter-spacing: -2px; }
+    .splash-logo { font-size: 26px; font-weight: 900; letter-spacing: 4px; color: #ffffff; text-transform: uppercase; }
     .splash-sub { font-size: 10px; color: #ff9f1a; letter-spacing: 5px; margin-top: 8px; text-transform: uppercase; font-weight: 800; }
     @keyframes studioPop { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
 
-    /* Top Header */
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #141024; border-bottom: 1px solid #2c244d; position: sticky; top: 0; z-index: 20; }
-    .brand { font-weight: 900; font-size: 16px; color: var(--gold); }
+    /* Top Header (Block Paisa Gold Style) */
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #101017; border-bottom: 1px solid #242434; position: sticky; top: 0; z-index: 20; }
+    .brand { font-weight: 900; font-size: 16px; color: var(--gold); letter-spacing: 0.5px; }
     .balances { display: flex; gap: 8px; }
-    .pill { background: var(--card2); border: 1px solid #3c3166; padding: 4px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; }
+    .pill { background: #181824; border: 1.5px solid #303044; padding: 5px 11px; border-radius: 20px; font-weight: 800; font-size: 12px; }
     .pill.wallet { border-color: var(--gold); color: var(--gold); }
     .pill.gems { border-color: var(--cyan); color: var(--cyan); }
 
@@ -41,28 +41,32 @@
     .tab-screen.active { display: flex; }
 
     /* 7-Day Streak */
-    .streak-box { background: var(--card); border: 1px solid #3c3166; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .streak-box { background: var(--card); border: 1px solid #28283a; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
     .streak-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .streak-title { font-size: 13px; font-weight: 800; color: var(--gold); }
     .claim-ad-btn { background: var(--gold); color: #000; border: none; padding: 5px 10px; border-radius: 8px; font-weight: 900; font-size: 11px; cursor: pointer; }
     .days-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .day-cell { background: var(--card2); border-radius: 8px; padding: 6px 2px; text-align: center; font-size: 10px; border: 1px solid #342a59; }
-    .day-cell.done { border-color: var(--green); background: rgba(6,214,160,0.15); }
+    .day-cell { background: var(--card2); border-radius: 8px; padding: 6px 2px; text-align: center; font-size: 10px; border: 1px solid #2d2d42; }
+    .day-cell.done { border-color: var(--green); background: rgba(56,239,125,0.15); }
+    .day-cell b { display: block; color: var(--muted); margin-bottom: 2px; }
 
-    /* Endless Level Map */
-    .map-container { background: radial-gradient(circle, #251947 0%, #0e0b1a 100%); border: 1px solid #2f2554; border-radius: 16px; padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .map-node { width: 56px; height: 56px; border-radius: 14px; background: var(--card2); border: 2px solid #483b7a; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; color: var(--muted); position: relative; }
-    .map-node.current { background: linear-gradient(135deg, #06d6a0, #049c74); border-color: #fff; color: #000; transform: scale(1.12); box-shadow: 0 0 16px rgba(6,214,160,0.5); }
-    .map-node.bonus::before { content: attr(data-reward); position: absolute; top: -11px; background: #ef476f; color: #fff; font-size: 9px; padding: 1px 6px; border-radius: 8px; white-space: nowrap; }
-    .node-left { align-self: flex-start; margin-left: 20%; }
-    .node-right { align-self: flex-end; margin-right: 20%; }
+    /* Candy Crush Connected Path Map with Trees */
+    .map-container { background: radial-gradient(circle at center, #1d1536 0%, #0d0d14 100%); border: 1px solid #28283a; border-radius: 18px; padding: 20px 14px; margin-bottom: 14px; position: relative; overflow: hidden; }
+    .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .tree-decor { position: absolute; font-size: 22px; opacity: 0.55; pointer-events: none; z-index: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); }
+    .map-nodes-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
+    .map-node { width: 58px; height: 58px; border-radius: 16px; background: #1e1836; border: 2.5px solid #4c3a85; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; color: #8c7ec2; position: relative; box-shadow: 0 6px 14px rgba(0,0,0,0.6); }
+    .map-node.current { background: linear-gradient(135deg, #52e564, #1eb832); border-color: #ffffff; color: #000; transform: scale(1.12); box-shadow: 0 0 20px rgba(82,229,100,0.6); }
+    .map-node.bonus::before { content: attr(data-reward); position: absolute; top: -12px; background: #e63946; color: #fff; font-size: 9px; padding: 2px 7px; border-radius: 8px; white-space: nowrap; font-weight: 900; box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+    .node-left { align-self: flex-start; margin-left: 22%; }
+    .node-right { align-self: flex-end; margin-right: 22%; }
 
-    .play-main-btn { background: linear-gradient(180deg, #38ef7d, #11998e); color: #000; border: none; width: 100%; padding: 15px; border-radius: 14px; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #0b6e66; }
-    .play-main-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0b6e66; }
+    .play-main-btn { background: linear-gradient(180deg, #52e564, #28b83a); color: #fff; text-shadow: 0 2px 2px rgba(0,0,0,0.3); border: none; width: 100%; padding: 15px; border-radius: 14px; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #187a24; }
+    .play-main-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #187a24; }
         /* GAMEPLAY SCREEN */
     #gameScreen { padding: 0; background: #ced6e0; color: #1e272e; }
-    .game-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #141024; color: #fff; }
-    .g-btn { background: #262042; color: #fff; border: 1px solid #3f356e; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .game-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #101017; color: #fff; }
+    .g-btn { background: #1e1e2b; color: #fff; border: 1px solid #323246; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .g-lvl { font-weight: 900; color: var(--gold); font-size: 16px; }
 
     /* U-Turn Crowd Station */
@@ -77,7 +81,7 @@
     .parking-road { background: #57606f; padding: 10px 6px 12px; display: flex; justify-content: center; gap: 6px; border-bottom: 4px solid #fff; }
     .slot-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .slot-box { width: 46px; height: 62px; border: 2px dashed rgba(255,255,255,0.6); border-radius: 8px; background: rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; }
-    .slot-box.vip { border: 2px solid var(--gold); background: rgba(255,190,11,0.18); color: var(--gold); font-weight: 900; font-size: 11px; text-align: center; cursor: pointer; }
+    .slot-box.vip { border: 2px solid var(--gold); background: rgba(255,190,11,0.18); color: var(--gold); font-weight: 900; font-size: 12px; text-align: center; cursor: pointer; }
     .cap-pill { background: #2f3542; color: #fff; font-size: 10px; font-weight: 900; padding: 1px 7px; border-radius: 6px; }
 
     /* 3D Traffic Grid */
@@ -100,34 +104,35 @@
     .parked-bus { width: 38px; height: 54px; border-radius: 7px; }
 
     /* Gameplay Bottom Powerups */
-    .game-powerups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; background: #141024; }
-    .pwr-btn { background: var(--card2); border: 1px solid #453878; color: #fff; padding: 8px 4px; border-radius: 10px; text-align: center; cursor: pointer; }
+    .game-powerups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; background: #101017; }
+    .pwr-btn { background: #1a1a26; border: 1px solid #323246; color: #fff; padding: 8px 4px; border-radius: 10px; text-align: center; cursor: pointer; }
     .pwr-btn b { display: block; font-size: 12px; }
     .pwr-btn small { color: var(--gold); font-size: 10px; font-weight: 800; }
 
-    /* MALE PURSE WALLET CARD & SHOP */
-    .purse-card { background: linear-gradient(135deg, #3b2618, #1f130b); border: 2px solid #c98a4b; border-radius: 18px; padding: 18px; margin-bottom: 14px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
-    .purse-flap { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: #5c3a21; border: 2px solid var(--gold); padding: 8px 12px; border-radius: 12px; font-weight: 900; color: var(--gold); font-size: 12px; }
-    .purse-label { font-size: 11px; color: #e0b889; text-transform: uppercase; letter-spacing: 1px; }
-    .purse-amt { font-size: 28px; font-weight: 900; color: #fff; margin: 4px 0; }
+    /* BLOCK PAISA ROYAL GOLD WALLET CARD & SHOP */
+    .gold-wallet-card { background: linear-gradient(135deg, #1b1b24, #0f0f14); border: 1.5px solid var(--gold); border-radius: 16px; padding: 18px; margin-bottom: 14px; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
+    .wallet-badge { position: absolute; right: 16px; top: 16px; background: rgba(255,190,11,0.12); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 20px; font-weight: 800; color: var(--gold); font-size: 11px; }
+    .wallet-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .wallet-amt { font-size: 30px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+    .player-tag { font-size: 11px; color: #a0a0b5; margin-top: 6px; }
 
-    .box-card { background: var(--card); border: 1px solid #352b5c; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .box-card { background: var(--card); border: 1px solid #28283a; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
     .box-title { font-size: 15px; font-weight: 900; color: var(--gold); margin-bottom: 4px; }
     .box-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
     .action-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-weight: 900; font-size: 14px; cursor: pointer; background: var(--green); color: #000; }
     .action-btn.gold { background: var(--gold); color: #000; }
-    .inp { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #453878; background: #110d21; color: #fff; margin-bottom: 8px; font-size: 13px; }
+    .inp { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #323246; background: #0d0d14; color: #fff; margin-bottom: 8px; font-size: 13px; }
 
-    /* LEVEL COMPLETE POPUP */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    /* MODALS (Account Login + Level Win) */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
     .modal-bg.show { display: flex; }
-    .modal-card { background: linear-gradient(180deg, #271b52, #150f2e); border: 2px solid var(--gold); border-radius: 20px; padding: 24px 18px; width: 100%; max-width: 340px; text-align: center; }
-    .modal-title { font-size: 22px; font-weight: 900; color: var(--gold); margin: 8px 0; }
-    .modal-sub { font-size: 14px; color: #fff; margin-bottom: 18px; line-height: 1.5; }
+    .modal-card { background: #151520; border: 1.5px solid var(--gold); border-radius: 18px; padding: 22px 18px; width: 100%; max-width: 340px; text-align: center; }
+    .modal-title { font-size: 20px; font-weight: 900; color: var(--gold); margin: 6px 0; }
+    .modal-sub { font-size: 13px; color: #ccc; margin-bottom: 16px; line-height: 1.5; }
     .menu-link { background: transparent; border: none; color: var(--muted); font-size: 13px; font-weight: 700; margin-top: 14px; cursor: pointer; text-decoration: underline; }
 
     /* BOTTOM NAVIGATION */
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #141024; border-top: 1px solid #2c244d; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0; z-index: 30; }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #101017; border-top: 1px solid #242434; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 0; z-index: 30; }
     .nav-item { text-align: center; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
     .nav-item.active { color: var(--gold); }
     .nav-item span { display: block; font-size: 18px; margin-bottom: 2px; }
@@ -135,11 +140,22 @@
 </head>
   <body>
 
-  <!-- FF-STYLE STUDIO INTRO: SHAIKH'S GAMES -->
+  <!-- FF-STYLE STUDIO INTRO -->
   <div id="splashScreen">
     <div class="ff-emblem"><span>SG</span></div>
     <div class="splash-logo">SHAIKH'S GAMES</div>
     <div class="splash-sub">Presents Bus Paisa</div>
+  </div>
+
+  <!-- STARTING ACCOUNT LOGIN MODAL (Runs once at start) -->
+  <div class="modal-bg" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-title">PLAYER ACCOUNT</div>
+      <div class="modal-sub">Enter your details once to save progress and receive payouts.</div>
+      <input type="text" class="inp" id="regName" placeholder="Full Name" />
+      <input type="email" class="inp" id="regEmail" placeholder="Email Address" />
+      <button class="action-btn gold" onclick="saveAccount()">Start Playing →</button>
+    </div>
   </div>
 
   <!-- TOP HEADER -->
@@ -155,18 +171,18 @@
   <div id="shopTab" class="tab-screen">
     <div class="box-card">
       <div class="box-title">🚫 Remove Forced Ads</div>
-      <div class="box-desc">Level complete hone par aane wale forced ads hatayein. (Rewarded ads chalu rahenge).<br><b>Price: ₹10.00 (Wallet se katega)</b></div>
+      <div class="box-desc">Removes forced level-complete ads permanently. Rewarded ads remain active.<br><b>Price: ₹10.00 (Deducted from Wallet)</b></div>
       <button class="action-btn gold" id="noAdsBtn" onclick="buyNoAds()">Buy for ₹10.00 Wallet</button>
     </div>
 
     <div class="box-card">
       <div class="box-title">💎 Free Gems Pack</div>
-      <div class="box-desc">1 chhota sa video ad dekhein aur turant 25 Gems payein!</div>
+      <div class="box-desc">Watch 1 short video ad and get +25 Gems instantly!</div>
       <button class="action-btn" onclick="watchAdFreeGems()">🎬 Watch 1 Ad (+25 💎)</button>
     </div>
   </div>
 
-  <!-- TAB 2: MAP (HOME SCREEN) -->
+  <!-- TAB 2: MAP (HOME SCREEN WITH PATH & TREES) -->
   <div id="mapTab" class="tab-screen active">
     <div class="streak-box">
       <div class="streak-top">
@@ -176,31 +192,45 @@
       <div class="days-row" id="daysRow"></div>
     </div>
 
-    <div class="map-container" id="levelMapNodes"></div>
+    <div class="map-container">
+      <!-- Scenery Trees -->
+      <div class="tree-decor" style="top:14px; left:14px;">🌲</div>
+      <div class="tree-decor" style="top:45px; right:18px;">🌳</div>
+      <div class="tree-decor" style="top:135px; left:16px;">🌳</div>
+      <div class="tree-decor" style="bottom:65px; right:16px;">🌲</div>
+      <div class="tree-decor" style="bottom:18px; left:22px;">🌲</div>
+
+      <!-- Glowing Connecting Path -->
+      <svg class="map-svg" viewBox="0 0 300 360" preserveAspectRatio="none">
+        <path d="M 85 320 C 85 260, 215 260, 215 220 C 215 170, 85 170, 85 130 C 85 80, 215 80, 215 40" fill="none" stroke="#3b2870" stroke-width="14" stroke-linecap="round" />
+        <path d="M 85 320 C 85 260, 215 260, 215 220 C 215 170, 85 170, 85 130 C 85 80, 215 80, 215 40" fill="none" stroke="#6946c6" stroke-width="6" stroke-linecap="round" />
+      </svg>
+
+      <div class="map-nodes-wrap" id="levelMapNodes"></div>
+    </div>
 
     <button class="play-main-btn" onclick="startCurrentLevel()">▶ PLAY LEVEL <span id="btnLvlText">1</span></button>
   </div>
 
-  <!-- TAB 3: WALLET (MALE PURSE + CONVERTER + CASHOUT + HISTORY) -->
+  <!-- TAB 3: WALLET (BLOCK PAISA ROYAL GOLD CARD + CONVERTER + CASHOUT + HISTORY) -->
   <div id="walletTab" class="tab-screen">
-    <div class="purse-card">
-      <div class="purse-flap">👛 PURSE</div>
-      <div class="purse-label">Available Cash Balance</div>
-      <div class="purse-amt">₹<span id="purseBal">0.00</span></div>
-      <div style="font-size:12px; color:#e0b889;">Gems: 💎 <span id="purseGems">0</span></div>
+    <div class="gold-wallet-card">
+      <div class="wallet-badge">💳 WALLET</div>
+      <div class="wallet-label">Available Cash Balance</div>
+      <div class="wallet-amt">₹<span id="purseBal">0.00</span></div>
+      <div style="font-size:12px; color:#ccc;">Gems: 💎 <span id="purseGems">0</span></div>
+      <div class="player-tag" id="playerInfoTag">Player: Guest</div>
     </div>
 
     <div class="box-card">
       <div class="box-title">🔄 Convert Gems to Cash</div>
-      <div class="box-desc">Exchange Rate: <b>1,000 💎 = ₹10.00 INR</b><br>Convert karne ke liye 1 Ad dekhein.</div>
+      <div class="box-desc">Exchange Rate: <b>1,000 💎 = ₹10.00 INR</b><br>Watch 1 Ad to convert your Gems into Wallet Cash.</div>
       <button class="action-btn" onclick="convertGemsWithAd()">🎬 Watch Ad & Convert (1K 💎 → ₹10)</button>
     </div>
 
     <div class="box-card">
       <div class="box-title">💸 Withdraw Cash (Min ₹10.00)</div>
-      <div class="box-desc">Apni details sahi bharein (Redeem Code yahin Transaction History mein milega):</div>
-      <input type="text" class="inp" id="userName" placeholder="Your Full Name" />
-      <input type="email" class="inp" id="userEmail" placeholder="Your Email Address" />
+      <div class="box-desc">Select payout method (Redeem Codes are delivered directly in Transaction History below):</div>
       <select class="inp" id="payMethod">
         <option value="UPI Transfer">UPI Transfer (PhonePe / GPay / Paytm)</option>
         <option value="Google Play Redeem Code">Google Play Redeem Code</option>
@@ -211,7 +241,7 @@
 
     <div class="box-card">
       <div class="box-title">📜 Transaction History</div>
-      <div id="txHistoryList" style="font-size:12px; color:#9e97b8;">Abhi tak koi withdrawal nahi hai.</div>
+      <div id="txHistoryList" style="font-size:12px; color:#8e8ea0;">No withdrawals yet.</div>
     </div>
   </div>
 
@@ -245,7 +275,7 @@
         <small>🎬 1 Ad</small>
       </button>
       <button class="pwr-btn" onclick="usePowerup('vip')">
-        <b>👑 VIP Slot</b>
+        <b>VIP Slot</b>
         <small>🎬 1 Ad</small>
       </button>
       <button class="pwr-btn" onclick="usePowerup('shuffle')">
@@ -258,7 +288,7 @@
   <!-- LEVEL COMPLETE POPUP -->
   <div class="modal-bg" id="winModal">
     <div class="modal-card">
-      <div style="font-size:40px;">🎉</div>
+      <div style="font-size:38px;">🎉</div>
       <div class="modal-title" id="winTitle">LEVEL COMPLETE!</div>
       <div class="modal-sub" id="winRewardText">You earned +15 💎!</div>
       <button class="action-btn" onclick="handleWinAction('next')">🎬 Claim & Next Level →</button>
@@ -270,7 +300,7 @@
   <div class="bottom-nav" id="bottomNav">
     <div class="nav-item" id="nav-shop" onclick="switchTab('shop')"><span>🛍️</span>Shop</div>
     <div class="nav-item active" id="nav-map" onclick="switchTab('map')"><span>📍</span>Map</div>
-    <div class="nav-item" id="nav-wallet" onclick="switchTab('wallet')"><span>👛</span>Wallet</div>
+    <div class="nav-item" id="nav-wallet" onclick="switchTab('wallet')"><span>💳</span>Wallet</div>
   </div>
       <script>
     // 1. PWA Service Worker
@@ -278,15 +308,10 @@
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    // 2. FF-Style Intro Timer (SHAIKH'S GAMES -> Home)
-    setTimeout(() => {
-      const sp = document.getElementById('splashScreen');
-      sp.style.opacity = '0';
-      setTimeout(() => sp.style.display = 'none', 450);
-    }, 1800);
-
-    // 3. Saved Game State
+    // 2. Saved Game State
     let state = JSON.parse(localStorage.getItem('busPaisaState')) || {
+      playerName: "",
+      playerEmail: "",
       gems: 0,
       wallet: 0.00,
       level: 1,
@@ -296,6 +321,31 @@
       transactions: []
     };
     if (!state.transactions) state.transactions = [];
+
+    // 3. FF-Style Intro -> Starting Account Login Check
+    setTimeout(() => {
+      const sp = document.getElementById('splashScreen');
+      sp.style.opacity = '0';
+      setTimeout(() => {
+        sp.style.display = 'none';
+        if (!state.playerName || !state.playerEmail) {
+          document.getElementById('loginModal').classList.add('show');
+        }
+      }, 450);
+    }, 1800);
+
+    function saveAccount() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      if (!name || !email || !email.includes('@')) {
+        alert("❌ Please enter a valid Name and Email Address!");
+        return;
+      }
+      state.playerName = name;
+      state.playerEmail = email;
+      saveState();
+      document.getElementById('loginModal').classList.remove('show');
+    }
 
     function saveState() {
       localStorage.setItem('busPaisaState', JSON.stringify(state));
@@ -310,6 +360,10 @@
       document.getElementById('btnLvlText').innerText = state.level;
       document.getElementById('gameLvlText').innerText = state.level;
       document.getElementById('streakDay').innerText = state.streak;
+
+      if (state.playerName) {
+        document.getElementById('playerInfoTag').innerText = `Player: ${state.playerName} (${state.playerEmail})`;
+      }
 
       if (state.noAds) {
         const btn = document.getElementById('noAdsBtn');
@@ -331,7 +385,7 @@
       document.getElementById('nav-' + tab).classList.add('active');
     }
 
-    // 5. Render 7-Day Streak & Endless Map
+    // 5. Render 7-Day Streak & Connected Level Map
     function renderStreak() {
       const row = document.getElementById('daysRow');
       let html = '';
@@ -359,13 +413,13 @@
       box.innerHTML = html;
     }
 
-    // 6. Ad Trigger Helper (Yahan apna Monetag / Adsterra / AdSense script lagayein)
+    // 6. Ad Trigger Helper (Add Monetag / Adsterra / AdSense tag here)
     function showAd(type, callback) {
       if (type === 'forced' && state.noAds) {
         if (callback) callback();
         return;
       }
-      alert("🎬 Ad chal raha hai (" + type.toUpperCase() + ")...");
+      alert("🎬 Playing " + type.toUpperCase() + " Ad...");
       if (callback) callback();
     }
 
@@ -375,7 +429,7 @@
         state.gems += reward;
         state.streak = state.streak >= 7 ? 1 : state.streak + 1;
         saveState();
-        alert("🎉 +" + reward + " 💎 Gems mil gaye!");
+        alert("🎉 +" + reward + " 💎 Gems claimed!");
       });
     }
 
@@ -383,67 +437,65 @@
       showAd('rewarded', () => {
         state.gems += 25;
         saveState();
-        alert("🎉 +25 💎 Gems add ho gaye!");
+        alert("🎉 +25 💎 Gems added to your balance!");
       });
     }
 
     function buyNoAds() {
       if (state.wallet < 10) {
-        alert("❌ Wallet mein kam se kam ₹10.00 hone chahiye!");
+        alert("❌ Minimum ₹10.00 Wallet balance required!");
         return;
       }
       state.wallet -= 10;
       state.noAds = true;
       saveState();
-      alert("✅ Forced Ads hata diye gaye hain!");
+      alert("✅ Forced Ads have been removed!");
     }
 
     function convertGemsWithAd() {
       if (state.gems < 1000) {
-        alert("❌ Kam se kam 1,000 💎 Gems chahiye (1000 💎 = ₹10.00)!");
+        alert("❌ You need at least 1,000 💎 Gems (1,000 💎 = ₹10.00)!");
         return;
       }
       showAd('rewarded', () => {
         state.gems -= 1000;
         state.wallet += 10.00;
         saveState();
-        alert("💸 1,000 💎 convert hokar ₹10.00 Wallet mein aa gaye!");
+        alert("💸 Converted 1,000 💎 into ₹10.00 Wallet Cash!");
       });
     }
 
-    // 7. Withdrawal Request + Wallet Transaction History + Gmail Alert
+    // 7. Withdrawal Request + Transaction History + Admin Email Alert
     function renderTransactions() {
       const box = document.getElementById('txHistoryList');
       if (!box) return;
       if (state.transactions.length === 0) {
-        box.innerHTML = "Abhi tak koi withdrawal nahi hai.";
+        box.innerHTML = "No withdrawals yet.";
         return;
       }
       box.innerHTML = state.transactions.map(tx => `
-        <div style="background:#110d21; border:1px solid #352b5c; border-radius:10px; padding:10px; margin-bottom:8px;">
+        <div style="background:#0d0d14; border:1px solid #2c2c3d; border-radius:10px; padding:10px; margin-bottom:8px;">
           <div style="display:flex; justify-content:space-between; font-weight:800; color:#fff; margin-bottom:4px;">
             <span>${tx.method} • ₹${tx.amount}</span>
-            <span style="color:${tx.status === 'Done' ? '#06d6a0' : '#ffbe0b'};">${tx.status === 'Done' ? '✅ Done' : '⏳ Pending'}</span>
+            <span style="color:${tx.status === 'Done' ? '#38ef7d' : '#ffbe0b'};">${tx.status === 'Done' ? '✅ Done' : '⏳ Pending'}</span>
           </div>
-          <div style="font-size:11px; color:#9e97b8;">Details: ${tx.details}</div>
-          ${tx.redeemCode ? `<div style="margin-top:6px; background:#1c2e2b; border:1px dashed #06d6a0; color:#06d6a0; padding:6px; border-radius:6px; font-weight:900; text-align:center;">Code: ${tx.redeemCode}</div>` : ''}
-          <div style="font-size:10px; color:#6c648b; margin-top:4px;">${tx.date}</div>
+          <div style="font-size:11px; color:#8e8ea0;">Details: ${tx.details}</div>
+          ${tx.redeemCode ? `<div style="margin-top:6px; background:#14291d; border:1px dashed #38ef7d; color:#38ef7d; padding:6px; border-radius:6px; font-weight:900; text-align:center;">Code: ${tx.redeemCode}</div>` : ''}
+          <div style="font-size:10px; color:#5e5e70; margin-top:4px;">${tx.date}</div>
         </div>
       `).join('');
     }
 
     function submitWithdrawal() {
-      const name = document.getElementById('userName').value.trim();
-      const email = document.getElementById('userEmail').value.trim();
       const method = document.getElementById('payMethod').value;
       const details = document.getElementById('payDetails').value.trim();
 
       if (state.wallet < 10) {
-        alert("❌ Minimum withdrawal ₹10.00 hai!");
+        alert("❌ Minimum withdrawal amount is ₹10.00!");
         return;
       }
-      if (!name || !email || !details) {
-        alert("❌ Name, Email aur UPI/Redeem details sab bharna zaroori hai!");
+      if (!details) {
+        alert("❌ Please enter your UPI ID or Redeem Email!");
         return;
       }
 
@@ -462,7 +514,7 @@
       state.transactions.unshift(newTx);
       saveState();
 
-      // Apni Gmail ID yahan daalein:
+      // Replace with your Gmail ID to receive instant withdrawal alerts:
       const ADMIN_EMAIL = "APNI_GMAIL_YAHAN_DALO@gmail.com";
       fetch(`https://formsubmit.co{ADMIN_EMAIL}`, {
         method: "POST",
@@ -470,20 +522,20 @@
         body: JSON.stringify({
           _subject: `🚨 New Withdrawal: ₹${amt} (${method})`,
           TX_ID: newTx.id,
-          Name: name,
-          Email: email,
+          Player_Name: state.playerName,
+          Player_Email: state.playerEmail,
           Amount: `₹${amt}`,
           Method: method,
-          Details: details,
-          Level: state.level
+          Payout_Details: details,
+          Current_Level: state.level
         })
       });
 
-      alert("✅ ₹" + amt + " Submit ho gaya! Wallet ke neeche Transaction History mein status dekhein.");
+      alert("✅ Withdrawal of ₹" + amt + " submitted! Check status in Transaction History below.");
       document.getElementById('payDetails').value = '';
     }
 
-    // 8. ENDLESS GAMEPLAY LOGIC
+    // 8. ENDLESS GAMEPLAY LOGIC (Gradual Difficulty)
     const ALL_COLORS = ['red', 'cyan', 'green', 'yellow', 'orange', 'purple'];
     const ARROWS = { up: '↑', down: '↓', left: '←', right: '→' };
     let grid = [], parkedBuses = [], passengerQueue = [], vipUnlocked = false;
@@ -527,7 +579,7 @@
 
     function canBusExit(index, dir) {
       let r = Math.floor(index / 5), c = index % 5;
-      if (dir === 'up') { for (let i = r - 1; i >= 0; i--) if (grid[i * 5 + c]) return false; }
+          if (dir === 'up') { for (let i = r - 1; i >= 0; i--) if (grid[i * 5 + c]) return false; }
       if (dir === 'down') { for (let i = r + 1; i < 5; i++) if (grid[i * 5 + c]) return false; }
       if (dir === 'left') { for (let i = c - 1; i >= 0; i--) if (grid[r * 5 + i]) return false; }
       if (dir === 'right') { for (let i = c + 1; i < 5; i++) if (grid[r * 5 + i]) return false; }
@@ -539,12 +591,13 @@
       if (!bus) return;
 
       if (!canBusExit(index, bus.dir)) {
-        alert("🚧 Rasta block hai! Pehle aage wali bus hatao.");
+        alert("🚧 Path is blocked! Clear the vehicle ahead first.");
         return;
       }
-            let maxAllowed = vipUnlocked ? 6 : 5;
+
+      let maxAllowed = vipUnlocked ? 6 : 5;
       if (parkedBuses.length >= maxAllowed) {
-        alert("🅿️ Parking full! VIP Slot ya Shuffle use karein.");
+        alert("🅿️ Parking full! Unlock VIP Slot or use Shuffle.");
         return;
       }
 
@@ -619,7 +672,7 @@
         } else if (type === 'idea') {
           let freeIdx = grid.findIndex((b, idx) => b && canBusExit(idx, b.dir));
           if (freeIdx !== -1) renderGame(freeIdx);
-          else alert("💡 Sab block hain! Shuffle use karein.");
+          else alert("💡 All vehicles are blocked! Use Shuffle.");
         }
       });
     }
@@ -637,7 +690,7 @@
       for (let i = 0; i < openCount; i++) {
         if (parkedBuses[i]) {
           let b = parkedBuses[i];
-          slotsHTML += `<div class="slot-wrap"><div class="slot-box"><div class="parked-bus c-${b.color}"></div></div><div class="cap-pill" style="background:#06d6a0;color:#000">${b.cap}</div></div>`;
+          slotsHTML += `<div class="slot-wrap"><div class="slot-box"><div class="parked-bus c-${b.color}"></div></div><div class="cap-pill" style="background:#38ef7d;color:#000">${b.cap}</div></div>`;
         } else {
           slotsHTML += `<div class="slot-wrap"><div class="slot-box"></div><div class="cap-pill">-</div></div>`;
         }
@@ -657,5 +710,4 @@
 </body>
 </html>
 
-
-        
+    
